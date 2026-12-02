@@ -7,12 +7,57 @@ const { randomUUID } = require("node:crypto");
 initializeApp();
 const db = getFirestore();
 
+/* ------------------------------------------------------------------ price sources */
+
+// Binance/OKX (FreeTrading crypto symbols are stored as "EX:SYM", e.g. "BINANCE:BTCUSDT" / "OKX:BTC-USDT").
+async function priceBinance(pair) {
+  const r = await fetch("https://api.binance.com/api/v3/ticker/price?symbol=" + encodeURIComponent(pair), {
+    headers: { Accept: "application/json", "User-Agent": "arcus-alerts" },
+  });
+  if (!r.ok) throw new Error("binance HTTP " + r.status);
+  const d = await r.json();
+  return parseFloat(d.price);
+}
+async function priceOkx(inst) {
+  const r = await fetch("https://www.okx.com/api/v5/market/ticker?instId=" + encodeURIComponent(inst), {
+    headers: { Accept: "application/json", "User-Agent": "arcus-alerts" },
+  });
+  if (!r.ok) throw new Error("okx HTTP " + r.status);
+  const d = await r.json();
+  const p = d && d.data && d.data[0] ? parseFloat(d.data[0].last) : NaN;
+  if (!Number.isFinite(p)) throw new Error("okx no last");
+  return p;
+}
+async function cryptoPrice(symbol) {
+  const parts = String(symbol).split(":");
+  const ex = (parts[0] || "").toUpperCase();
+  const raw = parts[1] || "";
+  if (!ex || !raw) throw new Error("bad symbol " + symbol);
+  const binancePair = ex === "BINANCE" ? raw : raw.replace(/-/g, "");
+  const okxInst = ex === "OKX" ? raw : raw.replace(/(USDT|USDC|BUSD|BTC|ETH|BNB)$/, "-$1");
+  const tries = ex === "BINANCE"
+    ? [() => priceBinance(binancePair), () => priceOkx(okxInst)]
+    : [() => priceOkx(okxInst), () => priceBinance(binancePair)];
+  let err;
+  for (const t of tries) { try { return await t(); } catch (e) { err = e; } }
+  throw err;
+}
+
+// Human-friendly symbol for notifications: "BINANCE:BTCUSDT" -> "BTC/USDT", "OKX:BTC-USDT" -> "BTC-USDT".
+function displaySymbol(symbol) {
+  if (!symbol || !symbol.includes(":")) return symbol;
+  const raw = symbol.split(":")[1] || symbol;
+  if (raw.includes("-")) return raw;
+  return raw.replace(/(USDT|USDC|BUSD|BTC|ETH|BNB|USD)$/, "/$1");
+}
+
+/* ------------------------------------------------------------------ alert check */
+
 exports.checkArcusAlerts = onSchedule(
-  { schedule: "every 1 minutes", timeoutSeconds: 120, memory: "256MiB", maxInstances: 1 },
+  { schedule: "*/1 * * * *", timeoutSeconds: 120, memory: "256MiB", maxInstances: 1 },
   async () => {
-    const response = await fetch("https://api.arcus.xyz/v1/prices", {
-      headers: { Accept: "application/json" }
-    });
+    // 1) Arcus market prices (single call).
+    const response = await fetch("https://api.arcus.xyz/v1/prices", { headers: { Accept: "application/json" } });
     if (!response.ok) throw new Error("Arcus API HTTP " + response.status);
     const raw = await response.json();
     const prices = {};
@@ -24,6 +69,25 @@ exports.checkArcusAlerts = onSchedule(
     if (!Object.keys(prices).length) throw new Error("Arcus returned no usable prices");
 
     const users = await db.collection("users").get();
+
+    // 2) Collect every active FreeTrading crypto symbol (EX:SYM) across all users, fetch once.
+    const cryptoPrices = {};
+    const cryptoSyms = new Set();
+    for (const userDoc of users.docs) {
+      const snap = await db.doc(userDoc.ref.collection("appData").doc("state")).get();
+      const levels = (snap.data() || {}).levels || [];
+      for (const l of levels) {
+        if (!l || l.enabled === false) continue;
+        const sym = String(l.symbol || "").toUpperCase();
+        if (sym.includes(":")) cryptoSyms.add(sym);
+      }
+    }
+    for (const sym of cryptoSyms) {
+      try { cryptoPrices[sym] = await cryptoPrice(sym); }
+      catch (e) { console.warn("crypto price fail " + sym + ": " + e.message); }
+    }
+
+    // 3) Per-user crossing detection.
     for (const userDoc of users.docs) {
       const stateRef = userDoc.ref.collection("appData").doc("state");
       const result = await db.runTransaction(async tx => {
@@ -38,28 +102,33 @@ exports.checkArcusAlerts = onSchedule(
           if (!level || level.enabled === false) { remaining.push(level); continue; }
           const symbol = String(level.symbol || "").toUpperCase();
           const target = Number(level.price);
-          const current = prices[symbol];
+          const current = symbol.includes(":") ? cryptoPrices[symbol] : prices[symbol];
           if (!symbol || !Number.isFinite(target) || target <= 0 || !Number.isFinite(current)) {
             remaining.push(level); continue;
           }
           const previous = Number(lastPrices[symbol]);
           const mode = String(level.mode || "CROSS").toUpperCase();
+          const dir = String(level.dir || "cross").toLowerCase(); // 'above' | 'below' | 'cross'
           let hit = false;
           if (mode === "NEAR") {
             const threshold = Math.max(0, Number(level.nearPct ?? 0.1));
             hit = Math.abs(current - target) / target * 100 <= threshold;
           } else if (Number.isFinite(previous)) {
-            hit = (previous < target && current >= target) ||
-                  (previous > target && current <= target) || current === target;
+            const up = previous < target && current >= target;
+            const down = previous > target && current <= target;
+            const exact = current === target;
+            hit = dir === "above" ? (up || exact) : dir === "below" ? (down || exact) : (up || down || exact);
           }
           if (hit) {
-            fired.push({ id: randomUUID(), symbol, target, current, time: Date.now() });
+            fired.push({ id: randomUUID(), symbol, target, current, time: Date.now(), message: level.message || undefined });
+            if (level.once === false) remaining.push(level); // "every time": stay armed
           } else {
             remaining.push(level);
           }
         }
         Object.assign(lastPrices, prices);
-        if (fired.length || Object.keys(prices).length) {
+        for (const sym of Object.keys(cryptoPrices)) if (cryptoPrices[sym] != null) lastPrices[sym] = cryptoPrices[sym];
+        if (fired.length || Object.keys(prices).length || cryptoSyms.size) {
           const history = Array.isArray(state.history) ? state.history.slice(0, 200) : [];
           for (const item of fired) history.unshift({
             id: item.id, symbol: item.symbol, price: item.target,
@@ -81,12 +150,14 @@ exports.checkArcusAlerts = onSchedule(
       const tokens = deviceSnap.docs.map(d => String(d.data().token || d.id)).filter(Boolean);
       if (!tokens.length) continue;
       for (const alert of result) {
+        const sym = displaySymbol(alert.symbol);
+        const custom = alert.message ? String(alert.message).replace("{price}", String(alert.target)) : null;
         const message = {
           tokens,
           data: {
-            title: "Arcus Alert · " + alert.symbol,
-            body: alert.symbol + " crossed " + alert.target + " · Current " + alert.current,
-            symbol: alert.symbol,
+            title: "Arcus Alert · " + sym,
+            body: custom || (sym + " crossed " + alert.target + " · Current " + alert.current),
+            symbol: sym,
             target: String(alert.target),
             current: String(alert.current)
           },
