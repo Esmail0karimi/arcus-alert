@@ -89,7 +89,7 @@ Iterator<String> it=stats.keys();while(it.hasNext()){String symbol=it.next();JSO
 }catch(Exception ignored){}
 }
 JSONObject find(JSONObject d,String symbol){Iterator<String> it=d.keys();while(it.hasNext()){String key=it.next();JSONObject o=d.optJSONObject(key);if(o!=null&&(symbol.equalsIgnoreCase(key)||symbol.equalsIgnoreCase(o.optString("marketDisplayName"))||symbol.equalsIgnoreCase(o.optString("symbol"))||symbol.equalsIgnoreCase(o.optString("marketId"))))return o;}return null;}
-static boolean isCryptoSymbol(String s){if(s==null)return false;String u=s.toUpperCase(Locale.ROOT);int i=u.indexOf(':');if(i<0)return false;String ex=u.substring(0,i);return ex.equals("BINANCE")||ex.equals("OKX");}
+static boolean isCryptoSymbol(String s){if(s==null)return false;String u=s.toUpperCase(Locale.ROOT);int i=u.indexOf(':');if(i<0)return false;String ex=u.substring(0,i);return ex.equals("BINANCE")||ex.equals("OKX")||ex.equals("ARCUS");}
 static String baseAsset(String s){String u=s.toUpperCase(Locale.ROOT);int dash=u.indexOf('-');if(dash>0)return u.substring(0,dash);String[] q={"USDT","FDUSD","USDC","TUSD","BUSD","USD","BTC","ETH","BNB","SOL","EUR","TRY","BRL"};for(String x:q){if(u.endsWith(x)&&u.length()>x.length())return u.substring(0,u.length()-x.length());}return u;}
 double fetchCryptoPrice(String ex,String sym){
 if("BINANCE".equalsIgnoreCase(ex)){
