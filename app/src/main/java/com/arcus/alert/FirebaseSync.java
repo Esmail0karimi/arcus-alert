@@ -131,6 +131,7 @@ public final class FirebaseSync {
                             o.put("price", number(m.get("price")));
                             String mode = String.valueOf(m.get("mode"));
                             o.put("mode", "NEAR".equals(mode) ? 2 : ("TOUCH".equals(mode) ? 1 : 0));
+                            o.put("dir", m.get("dir") == null ? "" : String.valueOf(m.get("dir")));
                             Object id = m.get("id");
                             String cloudId = id == null ? "" : String.valueOf(id);
                             // Keep the cloud id: alerts made on the web have UUID ids, not numbers.
