@@ -32,7 +32,16 @@ int ci=sym.indexOf(':');
 String ex=sym.substring(0,ci);
 String s=sym.substring(ci+1);
 Double cached=cryptoCache.get(sym);
-if(cached!=null)price=cached;else{price=fetchCryptoPrice(ex,s);cryptoCache.put(sym,price);}
+if(cached!=null)price=cached;
+else{
+price=fetchCryptoPrice(ex,s);
+if(price<=0){
+String base=baseAsset(s);
+JSONObject arcusItem=find(d,base+"-USD");
+if(arcusItem!=null){Object raw=arcusItem.has("markPrice")&&!arcusItem.isNull("markPrice")?arcusItem.opt("markPrice"):arcusItem.opt("oraclePrice");if(raw!=null){try{price=Double.parseDouble(raw.toString());}catch(Exception ignored2){}}}
+}
+cryptoCache.put(sym,price);
+}
 }else{
 JSONObject item=find(d,sym);
 if(item!=null){Object raw=item.has("markPrice")&&!item.isNull("markPrice")?item.opt("markPrice"):item.opt("oraclePrice");if(raw!=null)price=Double.parseDouble(raw.toString());}
@@ -56,6 +65,8 @@ getSharedPreferences(PREF,0).edit().putString(pk,Double.toString(price)).apply()
 if(hit&&activeHits.add(key)){alert(sym,target,price,dir,l.optString("message",""));}else{remaining.put(l);}
 if(!hit)activeHits.remove(key);
 }
+StringBuilder cstat=new StringBuilder();for(String k:cryptoCache.keySet()){if(cstat.length()>0)cstat.append(" ");cstat.append(k).append("=").append(cryptoCache.get(k)>0?fmtNum(cryptoCache.get(k)):"ERR");}
+getSharedPreferences(PREF,0).edit().putString("crypto_status",cstat.toString()).putLong("crypto_updated",System.currentTimeMillis()).apply();
 if(remaining.length()!=a.length()){getSharedPreferences(PREF,0).edit().putString("levels",remaining.toString()).apply();FirebaseSync.syncNow();}
 ((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).notify(41,buildService("Monitoring "+a.length()+" alerts - 1-second checks"));
 }catch(Exception e){getSharedPreferences(PREF,0).edit().putString("monitor_error",e.getClass().getSimpleName()+": "+e.getMessage()).apply();}finally{if(c!=null)c.disconnect();}
@@ -79,6 +90,7 @@ Iterator<String> it=stats.keys();while(it.hasNext()){String symbol=it.next();JSO
 }
 JSONObject find(JSONObject d,String symbol){Iterator<String> it=d.keys();while(it.hasNext()){String key=it.next();JSONObject o=d.optJSONObject(key);if(o!=null&&(symbol.equalsIgnoreCase(key)||symbol.equalsIgnoreCase(o.optString("marketDisplayName"))||symbol.equalsIgnoreCase(o.optString("symbol"))||symbol.equalsIgnoreCase(o.optString("marketId"))))return o;}return null;}
 static boolean isCryptoSymbol(String s){if(s==null)return false;String u=s.toUpperCase(Locale.ROOT);int i=u.indexOf(':');if(i<0)return false;String ex=u.substring(0,i);return ex.equals("BINANCE")||ex.equals("OKX");}
+static String baseAsset(String s){String u=s.toUpperCase(Locale.ROOT);int dash=u.indexOf('-');if(dash>0)return u.substring(0,dash);String[] q={"USDT","FDUSD","USDC","TUSD","BUSD","USD","BTC","ETH","BNB","SOL","EUR","TRY","BRL"};for(String x:q){if(u.endsWith(x)&&u.length()>x.length())return u.substring(0,u.length()-x.length());}return u;}
 double fetchCryptoPrice(String ex,String sym){
 if("BINANCE".equalsIgnoreCase(ex)){
 String[] hosts={"https://data-api.binance.vision","https://api.binance.com","https://api1.binance.com"};
