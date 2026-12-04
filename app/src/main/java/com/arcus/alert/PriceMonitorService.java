@@ -62,7 +62,7 @@ else crossed=up||down;
 hit=crossed||(old.isEmpty()&&Double.compare(price,target)==0);
 }
 getSharedPreferences(PREF,0).edit().putString(pk,Double.toString(price)).apply();
-if(hit&&activeHits.add(key)){alert(sym,target,price,dir,l.optString("message",""));}else{remaining.put(l);}
+if(hit&&activeHits.add(key)){alert(sym,target,price,dir,l.optString("message",""));try{FirebaseSync.markFired(FirebaseSync.levelId(l));}catch(Exception ignored){}}else{remaining.put(l);}
 if(!hit)activeHits.remove(key);
 }
 StringBuilder cstat=new StringBuilder();for(String k:cryptoCache.keySet()){if(cstat.length()>0)cstat.append(" ");cstat.append(k).append("=").append(cryptoCache.get(k)>0?fmtNum(cryptoCache.get(k)):"ERR");}

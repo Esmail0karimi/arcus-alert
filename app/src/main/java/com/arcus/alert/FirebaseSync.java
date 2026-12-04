@@ -165,8 +165,35 @@ public final class FirebaseSync {
     /** The web app is the master copy: the phone only receives alerts and never writes them back. */
     public static void syncNow() { }
 
+    /**
+     * After the phone fires a level, mark it disabled in the cloud. The web app (master) polls
+     * this and stops tracking the alert, so a fired one-shot alert never re-arms on either side.
+     * This is the only write-back; everything else stays one-way (cloud → phone).
+     */
+    public static void markFired(String id) {
+        if (!signedIn() || id == null || id.isEmpty()) return;
+        DocumentReference ref = stateRef();
+        ref.get().addOnCompleteListener(task -> {
+            try {
+                if (!task.isSuccessful() || !task.getResult().exists()) return;
+                List<?> levels = task.getResult().get("levels", List.class);
+                if (levels == null) return;
+                List<Map<String, Object>> out = new ArrayList<>();
+                boolean changed = false;
+                for (Object item : levels) {
+                    if (!(item instanceof Map)) continue;
+                    @SuppressWarnings("unchecked") Map<String, Object> m = (Map<String, Object>) item;
+                    Object lid = m.get("id");
+                    if (lid != null && id.equals(String.valueOf(lid))) { m.put("enabled", false); changed = true; }
+                    out.add(m);
+                }
+                if (changed) ref.update("levels", out);
+            } catch (Exception ignored) {}
+        });
+    }
+
     /** Id shared with the cloud: the stored cloud id, or the creation time for alerts made on this phone. */
-    private static String levelId(JSONObject o) {
+    public static String levelId(JSONObject o) {
         String cid = o.optString("cid", "");
         return cid.isEmpty() ? String.valueOf(o.optLong("created", System.currentTimeMillis())) : cid;
     }
