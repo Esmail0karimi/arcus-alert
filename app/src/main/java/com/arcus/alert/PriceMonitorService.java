@@ -1,7 +1,7 @@
 package com.arcus.alert;
 import android.app.*;import android.content.*;import android.net.Uri;import android.os.*;import android.media.*;import android.graphics.*;import android.graphics.drawable.Drawable;import org.json.*;import java.net.*;import java.io.*;import java.util.*;import java.util.concurrent.*;
 public class PriceMonitorService extends Service{
-static final String ALERT_CHANNEL="arcus_alert_notifications_v2",SERVICE_CHANNEL="arcus_monitor_status_v2",PREF="arcus_native";ScheduledExecutorService executor;final Set<String> activeHits= new HashSet<>();MediaPlayer alarmPlayer;final Handler mainHandler=new Handler(Looper.getMainLooper());final Runnable autoStop=()->stopAlarmSound();long lastMarketStatsFetch=0;String cachedMarketStats="{}";
+static final String ALERT_CHANNEL="arcus_alert_notifications_v2",SERVICE_CHANNEL="arcus_monitor_status_v2",PREF="arcus_native";ScheduledExecutorService executor;final Set<String> activeHits= new HashSet<>();MediaPlayer alarmPlayer;final Handler mainHandler=new Handler(Looper.getMainLooper());final Runnable autoStop=()->stopAlarmSound();long lastMarketStatsFetch=0;String cachedMarketStats="{}";long binanceBadUntil=0,okxBadUntil=0;
 public void onCreate(){super.onCreate();createChannels();startForeground(41,buildService("Watching prices - 1-second refresh"));executor=Executors.newSingleThreadScheduledExecutor();executor.scheduleWithFixedDelay(this::checkPrices,0,1,TimeUnit.SECONDS);}
 public int onStartCommand(Intent i,int f,int id){if(i!=null&&"STOP_ALERT_SOUND".equals(i.getAction())){stopAlarmSound();return START_STICKY;}return START_STICKY;}public IBinder onBind(Intent i){return null;}
 void createChannels(){NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);if(Build.VERSION.SDK_INT>=26){NotificationChannel s=new NotificationChannel(SERVICE_CHANNEL,"Background monitoring (silent)",NotificationManager.IMPORTANCE_MIN);s.setSound(null,null);s.setShowBadge(false);s.setLockscreenVisibility(Notification.VISIBILITY_SECRET);nm.createNotificationChannel(s);NotificationChannel a=new NotificationChannel(ALERT_CHANNEL,"Price alerts",NotificationManager.IMPORTANCE_HIGH);a.setDescription("Important price level alerts");a.enableVibration(true);a.setSound(null,null);a.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);nm.createNotificationChannel(a);}}
@@ -92,17 +92,26 @@ JSONObject find(JSONObject d,String symbol){Iterator<String> it=d.keys();while(i
 static boolean isCryptoSymbol(String s){if(s==null)return false;String u=s.toUpperCase(Locale.ROOT);int i=u.indexOf(':');if(i<0)return false;String ex=u.substring(0,i);return ex.equals("BINANCE")||ex.equals("OKX")||ex.equals("ARCUS");}
 static String baseAsset(String s){String u=s.toUpperCase(Locale.ROOT);int dash=u.indexOf('-');if(dash>0)return u.substring(0,dash);String[] q={"USDT","FDUSD","USDC","TUSD","BUSD","USD","BTC","ETH","BNB","SOL","EUR","TRY","BRL"};for(String x:q){if(u.endsWith(x)&&u.length()>x.length())return u.substring(0,u.length()-x.length());}return u;}
 double fetchCryptoPrice(String ex,String sym){
+long now=System.currentTimeMillis();
 if("BINANCE".equalsIgnoreCase(ex)){
+// If the primary source was failing recently, skip its 12s of timeouts and let the
+// caller use the arcus.xyz price (already fetched each cycle) instead.
+if(now<binanceBadUntil)return -1;
+double p=-1;
 String[] hosts={"https://data-api.binance.vision","https://api.binance.com","https://api1.binance.com"};
 for(String host:hosts){
 try{
 String body=httpGet(host+"/api/v3/ticker/price?symbol="+java.net.URLEncoder.encode(sym,"UTF-8"));
 if(body==null)continue;
-double p=new JSONObject(body).optDouble("price",-1);
-if(p>0)return p;
+p=new JSONObject(body).optDouble("price",-1);
+if(p>0)break;
 }catch(Exception ignored){}
 }
+if(p<=0)binanceBadUntil=now+120000;
+return p;
 }else if("OKX".equalsIgnoreCase(ex)){
+if(now<okxBadUntil)return -1;
+double p=-1;
 String[] hosts={"https://www.okx.com","https://aws.okx.com"};
 for(String host:hosts){
 try{
@@ -114,10 +123,12 @@ JSONArray arr=o.optJSONArray("data");
 if(arr==null||arr.length()==0)continue;
 JSONObject t=arr.optJSONObject(0);
 if(t==null)continue;
-double p=t.optDouble("last",-1);
-if(p>0)return p;
+p=t.optDouble("last",-1);
+if(p>0)break;
 }catch(Exception ignored){}
 }
+if(p<=0)okxBadUntil=now+120000;
+return p;
 }
 return -1;
 }
