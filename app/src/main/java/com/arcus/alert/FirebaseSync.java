@@ -165,6 +165,30 @@ public final class FirebaseSync {
     /** The web app is the master copy: the phone only receives alerts and never writes them back. */
     public static void syncNow() { }
 
+    private static long lastPing = 0;
+
+    /**
+     * Heartbeat (~once a minute) so the web Sync button can report whether the phone
+     * app is actually running and how many active levels it holds.
+     */
+    public static void ping(long activeLevels) {
+        if (!signedIn()) return;
+        synchronized (FirebaseSync.class) {
+            long now = System.currentTimeMillis();
+            if (now - lastPing < 60000) return;
+            lastPing = now;
+        }
+        try {
+            DocumentReference ref = db.collection("users").document(auth.getCurrentUser().getUid())
+                .collection("appData").document("phoneState");
+            Map<String, Object> data = new HashMap<>();
+            data.put("lastSeen", FieldValue.serverTimestamp());
+            data.put("activeLevels", activeLevels);
+            data.put("platform", "android");
+            ref.set(data, SetOptions.merge()).addOnFailureListener(e -> {});
+        } catch (Exception ignored) {}
+    }
+
     /**
      * After the phone fires a level, mark it disabled in the cloud. The web app (master) polls
      * this and stops tracking the alert, so a fired one-shot alert never re-arms on either side.

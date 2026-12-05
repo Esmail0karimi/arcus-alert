@@ -17,6 +17,7 @@ JSONObject d=new JSONObject(out.toString("UTF-8"));
 refresh24hStats(d);
 getSharedPreferences(PREF,0).edit().putString("markets_json",d.toString()).putLong("markets_updated",System.currentTimeMillis()).remove("monitor_error").apply();
 JSONArray a=levels();JSONArray remaining=new JSONArray();
+int activeCount=0;for(int i=0;i<a.length();i++){JSONObject l2=a.optJSONObject(i);if(l2!=null&&l2.optBoolean("enabled",true))activeCount++;}
 Map<String,Double> cryptoCache=new HashMap<>();
 for(int i=0;i<a.length();i++){
 JSONObject l=a.optJSONObject(i);
@@ -69,6 +70,7 @@ StringBuilder cstat=new StringBuilder();for(String k:cryptoCache.keySet()){if(cs
 getSharedPreferences(PREF,0).edit().putString("crypto_status",cstat.toString()).putLong("crypto_updated",System.currentTimeMillis()).apply();
 if(remaining.length()!=a.length()){getSharedPreferences(PREF,0).edit().putString("levels",remaining.toString()).apply();FirebaseSync.syncNow();}
 ((NotificationManager)getSystemService(NOTIFICATION_SERVICE)).notify(41,buildService("Monitoring "+a.length()+" alerts - 1-second checks"));
+try{FirebaseSync.ping(activeCount);}catch(Exception ignored){}
 }catch(Exception e){getSharedPreferences(PREF,0).edit().putString("monitor_error",e.getClass().getSimpleName()+": "+e.getMessage()).apply();}finally{if(c!=null)c.disconnect();}
 }
 void refresh24hStats(JSONObject prices){
