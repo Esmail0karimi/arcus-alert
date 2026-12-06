@@ -1,24 +1,20 @@
    3s ForexFactory nextweek HTTP 404
-  89s   fallback probe: AAPL nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"AAPL Earnings Date","announcement":"Earnings announcement* for AAPL: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
   89s   fallback probe: AMZN nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"AMZN Earnings Date","announcement":"Earnings announcement* for AMZN: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
-  89s   fallback probe: AAPL finviz: >Earnings Nov 02 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  89s   fallback probe: AMZN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  89s   fallback probe: GOOGL nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"GOOGL Earnings Date","announcement":"Earnings announcement* for GOOGL: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"
   89s   fallback probe: GOOGL finviz: >Earnings Oct 28 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  89s   fallback probe: AMZN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
   89s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  89s   fallback probe: GOOG finviz: >Earnings Oct 28 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
   89s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
   89s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  89s   fallback probe: IWM stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  89s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
   89s   fallback probe: ROKU fromFinviz error: HTTP 404
-  89s   fallback probe: BRKB fromFinviz error: HTTP 404
   89s   fallback probe: BRK fromFinviz error: HTTP 404
+  89s   fallback probe: BRKB fromFinviz error: HTTP 404
   89s earnings-date fallback: 7/102 tracked stocks found
-  89s details: 261 companies, refreshing 106
- 146s   detail fail HEI.A finviz HTTP 404
- 160s   detail fail BF.A finviz HTTP 404
- 164s   detail fail BF.B finviz HTTP 404
- 188s   detail fail LEN.B finviz HTTP 404
- 259s details written 106, empty 0
- 260s news.json: 313 events, 293 company files
+  89s details: 261 companies, refreshing 104
+ 202s details written 104, empty 0
+ 203s news.json: 309 events, 288 company files
 [
  {
   "name": "Fed calendar",
@@ -39,8 +35,8 @@
  {
   "name": "ForexFactory",
   "ok": true,
-  "note": "106 events (2 weeks)",
-  "n": 106
+  "note": "103 events (2 weeks)",
+  "n": 103
  },
  {
   "name": "Nasdaq earnings",
@@ -51,43 +47,43 @@
  {
   "name": "Nasdaq analysts",
   "ok": true,
-  "note": "106/106 companies",
-  "n": 106
+  "note": "104/104 companies",
+  "n": 104
  },
  {
   "name": "StockAnalysis",
   "ok": true,
-  "note": "106/106 companies",
-  "n": 106
+  "note": "104/104 companies",
+  "n": 104
  },
  {
   "name": "SEC press releases",
   "ok": true,
-  "note": "106/106 companies",
-  "n": 106
+  "note": "104/104 companies",
+  "n": 104
  },
  {
   "name": "Finviz headlines",
   "ok": true,
-  "note": "102/106 companies",
-  "n": 102
+  "note": "104/104 companies",
+  "n": 104
  },
  {
   "name": "FXStreet actuals",
   "ok": true,
-  "note": "31 released numbers filled in (431 events checked)",
-  "n": 31
+  "note": "0 released numbers filled in (431 events checked)",
+  "n": 0
  },
  {
   "name": "Fed statements & speeches",
   "ok": true,
-  "note": "0 write-ups for 71 recent events",
+  "note": "0 write-ups for 0 recent events",
   "n": 0
  },
  {
   "name": "Earnings write-ups",
   "ok": true,
-  "note": "15 reported companies summarised",
-  "n": 15
+  "note": "5 reported companies summarised",
+  "n": 5
  }
 ]
