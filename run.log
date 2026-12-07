@@ -1,21 +1,22 @@
    3s ForexFactory nextweek HTTP 404
-  82s   fallback probe: AMZN nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"AMZN Earnings Date","announcement":"Earnings announcement* for AMZN: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
-  82s   fallback probe: GOOGL nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"GOOGL Earnings Date","announcement":"Earnings announcement* for GOOGL: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"
-  82s   fallback probe: GOOGL finviz: >Earnings Oct 28 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  82s   fallback probe: AMZN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  82s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  82s   fallback probe: AAPL finviz: >Earnings Nov 02 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  82s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  82s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  82s   fallback probe: IWM stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  82s   fallback probe: ROKU fromFinviz error: HTTP 404
-  82s   fallback probe: BRK fromFinviz error: HTTP 404
-  82s   fallback probe: BRKB fromFinviz error: HTTP 404
-  82s earnings-date fallback: 7/102 tracked stocks found
-  82s details: 261 companies, refreshing 71
- 153s   detail fail MKC.V finviz HTTP 404
- 159s details written 71, empty 0
- 160s news.json: 309 events, 288 company files
+  89s   fallback probe: GOOGL nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"GOOGL Earnings Date","announcement":"Earnings announcement* for GOOGL: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"
+  89s   fallback probe: AMZN nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"AMZN Earnings Date","announcement":"Earnings announcement* for AMZN: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
+  89s   fallback probe: AMZN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  89s   fallback probe: GOOGL finviz: >Earnings Oct 28 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  89s   fallback probe: AAPL finviz: >Earnings Nov 02 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  89s   fallback probe: GOOG finviz: >Earnings Oct 28 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  89s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  89s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  89s   fallback probe: IWM stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  89s   fallback probe: ROKU fromFinviz error: HTTP 404
+  89s   fallback probe: BRK fromFinviz error: HTTP 404
+  89s   fallback probe: BRKB fromFinviz error: HTTP 404
+  89s earnings-date fallback: 7/102 tracked stocks found
+  89s details: 247 companies, refreshing 94
+ 127s   detail fail HEI.A finviz HTTP 404
+ 142s   detail fail LEN.B finviz HTTP 404
+ 187s details written 94, empty 0
+ 187s news.json: 295 events, 288 company files
 [
  {
   "name": "Fed calendar",
@@ -42,49 +43,49 @@
  {
   "name": "Nasdaq earnings",
   "ok": true,
-  "note": "198 reports in 57 days",
-  "n": 198
+  "note": "184 reports in 56 days",
+  "n": 184
  },
  {
   "name": "Nasdaq analysts",
   "ok": true,
-  "note": "71/71 companies",
-  "n": 71
+  "note": "94/94 companies",
+  "n": 94
  },
  {
   "name": "StockAnalysis",
   "ok": true,
-  "note": "71/71 companies",
-  "n": 71
+  "note": "94/94 companies",
+  "n": 94
  },
  {
   "name": "SEC press releases",
   "ok": true,
-  "note": "71/71 companies",
-  "n": 71
+  "note": "94/94 companies",
+  "n": 94
  },
  {
   "name": "Finviz headlines",
   "ok": true,
-  "note": "70/71 companies",
-  "n": 70
+  "note": "92/94 companies",
+  "n": 92
  },
  {
   "name": "FXStreet actuals",
   "ok": true,
-  "note": "0 released numbers filled in (431 events checked)",
-  "n": 0
+  "note": "2 released numbers filled in (434 events checked)",
+  "n": 2
  },
  {
   "name": "Fed statements & speeches",
   "ok": true,
-  "note": "0 write-ups for 0 recent events",
+  "note": "0 write-ups for 2 recent events",
   "n": 0
  },
  {
   "name": "Earnings write-ups",
   "ok": true,
-  "note": "0 reported companies summarised",
-  "n": 0
+  "note": "2 reported companies summarised",
+  "n": 2
  }
 ]
