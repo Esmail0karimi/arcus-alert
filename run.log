@@ -1,22 +1,20 @@
    3s ForexFactory nextweek HTTP 404
-  82s   fallback probe: AAPL nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"AAPL Earnings Date","announcement":"Earnings announcement* for AAPL: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
-  82s   fallback probe: NVDA nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"NVDA Earnings Date","announcement":"Earnings announcement* for NVDA: ","eQRResposeModel":{"text":["NVDA has a \"high\" Earnings Quality Ranking (EQR) for the 3rd conse
-  82s   fallback probe: AMZN nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"AMZN Earnings Date","announcement":"Earnings announcement* for AMZN: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
-  82s   fallback probe: GOOGL finviz: >Earnings Oct 28 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  82s   fallback probe: AAPL finviz: >Earnings Nov 02 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  82s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  82s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  82s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  82s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  82s   fallback probe: ROKU fromFinviz error: HTTP 404
-  82s   fallback probe: BRKB fromFinviz error: HTTP 404
-  82s   fallback probe: BRK fromFinviz error: HTTP 404
-  82s earnings-date fallback: 4/95 tracked stocks found
-  82s details: 272 companies, refreshing 110
- 122s   detail fail HEI.A finviz HTTP 404
- 136s   detail fail LEN.B finviz HTTP 404
- 203s details written 110, empty 0
- 205s news.json: 326 events, 305 company files
+  79s   fallback probe: NVDA nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"NVDA Earnings Date","announcement":"Earnings announcement* for NVDA: ","eQRResposeModel":{"text":["NVDA has a \"high\" Earnings Quality Ranking (EQR) for the 3rd conse
+  79s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  79s   fallback probe: AAPL nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"AAPL Earnings Date","announcement":"Earnings announcement* for AAPL: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
+  79s   fallback probe: AAPL finviz: >Earnings Nov 02 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  79s   fallback probe: AMZN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  79s   fallback probe: GOOGL finviz: >Earnings Oct 28 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  79s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  79s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  79s   fallback probe: IWM stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  79s   fallback probe: ROKU fromFinviz error: HTTP 404
+  79s   fallback probe: BRK fromFinviz error: HTTP 404
+  79s   fallback probe: BRKB fromFinviz error: HTTP 404
+  79s earnings-date fallback: 3/89 tracked stocks found
+  79s details: 312 companies, refreshing 110
+ 194s details written 110, empty 0
+ 195s news.json: 371 events, 324 company files
 [
  {
   "name": "Fed calendar",
@@ -43,8 +41,8 @@
  {
   "name": "Nasdaq earnings",
   "ok": true,
-  "note": "213 reports in 56 days",
-  "n": 213
+  "note": "258 reports in 56 days",
+  "n": 258
  },
  {
   "name": "Nasdaq analysts",
@@ -67,25 +65,25 @@
  {
   "name": "Finviz headlines",
   "ok": true,
-  "note": "108/110 companies",
-  "n": 108
+  "note": "110/110 companies",
+  "n": 110
  },
  {
   "name": "FXStreet actuals",
   "ok": true,
-  "note": "25 released numbers filled in (486 events checked)",
-  "n": 25
+  "note": "27 released numbers filled in (487 events checked)",
+  "n": 27
  },
  {
   "name": "Fed statements & speeches",
   "ok": true,
-  "note": "0 write-ups for 49 recent events",
+  "note": "0 write-ups for 56 recent events",
   "n": 0
  },
  {
   "name": "Earnings write-ups",
   "ok": true,
-  "note": "3 reported companies summarised",
-  "n": 3
+  "note": "2 reported companies summarised",
+  "n": 2
  }
 ]
