@@ -1,28 +1,21 @@
    3s ForexFactory nextweek HTTP 404
-  79s   fallback probe: NVDA nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"NVDA Earnings Date","announcement":"Earnings announcement* for NVDA: ","eQRResposeModel":{"text":["NVDA has a \"high\" Earnings Quality Ranking (EQR) for the 3rd conse
-  79s   fallback probe: AMZN nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"AMZN Earnings Date","announcement":"Earnings announcement* for AMZN: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
-  79s   fallback probe: AMZN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  79s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  79s   fallback probe: AAPL finviz: >Earnings Nov 02 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  79s   fallback probe: GOOGL finviz: >Earnings Oct 28 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  79s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  79s   fallback probe: IWM stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  79s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  79s   fallback probe: ROKU fromFinviz error: HTTP 404
-  79s   fallback probe: BRKB fromFinviz error: HTTP 404
-  79s   fallback probe: BRK fromFinviz error: HTTP 404
-  79s earnings-date fallback: 4/90 tracked stocks found
-  79s details: 311 companies, refreshing 110
- 135s   detail fail HEI.A finviz HTTP 404
- 185s   detail fail MKC.V finviz HTTP 404
- 197s details written 110, empty 0
- 199s news.json: 370 events, 344 company files
+  77s   fallback probe: AMZN nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"AMZN Earnings Date","announcement":"Earnings announcement* for AMZN: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
+  77s   fallback probe: AMZN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  77s   fallback probe: COIN nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"COIN Earnings Date","announcement":"Earnings announcement* for COIN: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
+  77s   fallback probe: AAPL finviz: >Earnings Nov 02 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  77s   fallback probe: COIN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  77s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  77s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  77s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  77s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  77s   fallback probe: ROKU fromFinviz error: HTTP 404
+  77s   fallback probe: BRK fromFinviz error: HTTP 404
+  77s   fallback probe: BRKB fromFinviz error: HTTP 404
+  77s earnings-date fallback: 4/82 tracked stocks found
+  77s details: 377 companies, refreshing 110
+ 191s details written 110, empty 0
+ 192s news.json: 444 events, 371 company files
 [
- {
-  "name": "SEC EDGAR",
-  "ok": true,
-  "note": "10338 companies"
- },
  {
   "name": "Fed calendar",
   "ok": true,
@@ -35,6 +28,11 @@
   "note": "curve of 2026-12-09"
  },
  {
+  "name": "SEC EDGAR",
+  "ok": true,
+  "note": "10338 companies"
+ },
+ {
   "name": "ForexFactory",
   "ok": true,
   "note": "105 events (2 weeks)",
@@ -43,8 +41,8 @@
  {
   "name": "Nasdaq earnings",
   "ok": true,
-  "note": "258 reports in 57 days",
-  "n": 258
+  "note": "332 reports in 57 days",
+  "n": 332
  },
  {
   "name": "Nasdaq analysts",
@@ -67,25 +65,25 @@
  {
   "name": "Finviz headlines",
   "ok": true,
-  "note": "108/110 companies",
-  "n": 108
+  "note": "110/110 companies",
+  "n": 110
  },
  {
   "name": "FXStreet actuals",
   "ok": true,
-  "note": "33 released numbers filled in (564 events checked)",
-  "n": 33
+  "note": "36 released numbers filled in (563 events checked)",
+  "n": 36
  },
  {
   "name": "Fed statements & speeches",
   "ok": true,
-  "note": "4 write-ups for 72 recent events",
+  "note": "4 write-ups for 85 recent events",
   "n": 4
  },
  {
   "name": "Earnings write-ups",
   "ok": true,
-  "note": "10 reported companies summarised",
-  "n": 10
+  "note": "4 reported companies summarised",
+  "n": 4
  }
 ]
