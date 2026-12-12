@@ -1,20 +1,20 @@
    3s ForexFactory nextweek HTTP 404
- 142s   fallback probe: NVDA nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"NVDA Earnings Date","announcement":"Earnings announcement* for NVDA: ","eQRResposeModel":{"text":["NVDA has a \"high\" Earnings Quality Ranking (EQR) for the 3rd conse
- 142s   fallback probe: QQQ nasdaq: {"data":null,"message":null,"status":{"rCode":400,"bCodeMessage":[{"code":1001,"errorMessage":"Symbol not exists."}],"developerMessage":null}}
- 142s   fallback probe: QQQ finviz: 
- 142s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
- 142s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
- 142s   fallback probe: SPY finviz: 
- 142s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
- 142s   fallback probe: IWM stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
- 142s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
- 142s   fallback probe: ROKU fromFinviz error: HTTP 404
- 142s   fallback probe: BRKB fromFinviz error: HTTP 404
- 142s   fallback probe: BRK fromFinviz error: HTTP 404
- 142s earnings-date fallback: 7/74 tracked stocks found
- 142s details: 468 companies, refreshing 110
- 262s details written 110, empty 0
- 263s news.json: 544 events, 425 company files
+ 140s   fallback probe: QQQ nasdaq: {"data":null,"message":null,"status":{"rCode":400,"bCodeMessage":[{"code":1001,"errorMessage":"Symbol not exists."}],"developerMessage":null}}
+ 140s   fallback probe: COIN nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"COIN Earnings Date","announcement":"Earnings announcement* for COIN: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
+ 140s   fallback probe: QQQ finviz: 
+ 140s   fallback probe: COIN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+ 140s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+ 140s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+ 140s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+ 140s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+ 140s   fallback probe: IWM stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+ 140s   fallback probe: ROKU fromFinviz error: HTTP 404
+ 140s   fallback probe: BRKB fromFinviz error: HTTP 404
+ 140s   fallback probe: BRK fromFinviz error: HTTP 404
+ 140s earnings-date fallback: 7/74 tracked stocks found
+ 140s details: 468 companies, refreshing 110
+ 256s details written 110, empty 0
+ 258s news.json: 544 events, 460 company files
 [
  {
   "name": "Fed calendar",
@@ -77,13 +77,13 @@
  {
   "name": "Fed statements & speeches",
   "ok": true,
-  "note": "4 write-ups for 101 recent events",
+  "note": "4 write-ups for 89 recent events",
   "n": 4
  },
  {
   "name": "Earnings write-ups",
   "ok": true,
-  "note": "4 reported companies summarised",
-  "n": 4
+  "note": "7 reported companies summarised",
+  "n": 7
  }
 ]
