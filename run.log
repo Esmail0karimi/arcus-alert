@@ -1,21 +1,22 @@
    3s ForexFactory nextweek HTTP 404
- 137s   fallback probe: SPY nasdaq: {"data":null,"message":null,"status":{"rCode":400,"bCodeMessage":[{"code":1001,"errorMessage":"Symbol not exists."}],"developerMessage":null}}
- 137s   fallback probe: QQQ nasdaq: {"data":null,"message":null,"status":{"rCode":400,"bCodeMessage":[{"code":1001,"errorMessage":"Symbol not exists."}],"developerMessage":null}}
- 137s   fallback probe: COIN nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"COIN Earnings Date","announcement":"Earnings announcement* for COIN: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
- 137s   fallback probe: QQQ finviz: 
- 137s   fallback probe: COIN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
- 137s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
- 137s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
- 137s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
- 137s   fallback probe: IWM stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
- 137s   fallback probe: ROKU fromFinviz error: HTTP 404
- 137s   fallback probe: BRK fromFinviz error: HTTP 404
- 137s   fallback probe: BRKB fromFinviz error: HTTP 404
- 137s earnings-date fallback: 7/74 tracked stocks found
- 137s details: 467 companies, refreshing 110
- 141s   detail fail HEI.A finviz HTTP 404
- 254s details written 110, empty 0
- 254s news.json: 572 events, 460 company files
+ 146s   fallback probe: SPY nasdaq: {"data":null,"message":null,"status":{"rCode":400,"bCodeMessage":[{"code":1001,"errorMessage":"Symbol not exists."}],"developerMessage":null}}
+ 146s   fallback probe: SPY finviz: 
+ 146s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+ 146s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+ 146s   fallback probe: COIN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+ 146s   fallback probe: QQQ finviz: 
+ 146s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+ 146s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+ 146s   fallback probe: IWM stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+ 146s   fallback probe: ROKU fromFinviz error: HTTP 404
+ 146s   fallback probe: BRK fromFinviz error: HTTP 404
+ 146s   fallback probe: BRK fromSA error: HTTP 404
+ 146s earnings-date fallback: 7/74 tracked stocks found
+ 146s details: 467 companies, refreshing 110
+ 150s   detail fail LEN.B finviz HTTP 404
+ 153s   detail fail HEI.A finviz HTTP 404
+ 274s details written 110, empty 0
+ 274s news.json: 572 events, 465 company files
 [
  {
   "name": "Fed calendar",
@@ -66,25 +67,25 @@
  {
   "name": "Finviz headlines",
   "ok": true,
-  "note": "109/110 companies",
-  "n": 109
+  "note": "108/110 companies",
+  "n": 108
  },
  {
   "name": "FXStreet actuals",
   "ok": true,
-  "note": "0 released numbers filled in (502 events checked)",
-  "n": 0
+  "note": "2 released numbers filled in (467 events checked)",
+  "n": 2
  },
  {
   "name": "Fed statements & speeches",
   "ok": true,
-  "note": "0 write-ups for 0 recent events",
+  "note": "0 write-ups for 1 recent events",
   "n": 0
  },
  {
   "name": "Earnings write-ups",
   "ok": true,
-  "note": "3 reported companies summarised",
-  "n": 3
+  "note": "6 reported companies summarised",
+  "n": 6
  }
 ]
