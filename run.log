@@ -1,22 +1,22 @@
    3s ForexFactory nextweek HTTP 404
-  97s   fallback probe: NVDA nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"NVDA Earnings Date","announcement":"Earnings announcement* for NVDA: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
-  97s   fallback probe: QQQ nasdaq: {"data":null,"message":null,"status":{"rCode":400,"bCodeMessage":[{"code":1001,"errorMessage":"Symbol not exists."}],"developerMessage":null}}
-  97s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  97s   fallback probe: QQQ finviz: 
-  97s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  97s   fallback probe: IWM finviz: 
-  97s   fallback probe: IWM stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  97s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  97s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  97s   fallback probe: ROKU fromFinviz error: HTTP 404
-  97s   fallback probe: BRKB fromFinviz error: HTTP 404
-  97s   fallback probe: BRKB fromSA error: HTTP 404
-  97s earnings-date fallback: 7/71 tracked stocks found
-  97s details: 532 companies, refreshing 110
- 104s   detail fail HEI.A finviz HTTP 404
- 110s   detail fail LEN.B finviz HTTP 404
- 266s details written 110, empty 0
- 266s news.json: 640 events, 455 company files
+  66s   fallback probe: QQQ nasdaq: {"data":null,"message":null,"status":{"rCode":400,"bCodeMessage":[{"code":1001,"errorMessage":"Symbol not exists."}],"developerMessage":null}}
+  66s   fallback probe: QQQ finviz: 
+  66s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  66s   fallback probe: SPY finviz: 
+  66s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  66s   fallback probe: COIN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  66s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  66s   fallback probe: IWM stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  66s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  66s   fallback probe: ROKU fromFinviz error: HTTP 404
+  66s   fallback probe: BRK fromFinviz error: HTTP 404
+  66s   fallback probe: BRKB fromFinviz error: HTTP 404
+  66s earnings-date fallback: 5/71 tracked stocks found
+  66s details: 528 companies, refreshing 110
+  72s   detail fail HEI.A finviz HTTP 404
+  79s   detail fail LEN.B finviz HTTP 404
+ 182s details written 110, empty 0
+ 182s news.json: 634 events, 468 company files
 [
  {
   "name": "Fed calendar",
@@ -25,14 +25,14 @@
   "n": 8
  },
  {
-  "name": "Treasury yields",
-  "ok": true,
-  "note": "curve of 2026-12-15"
- },
- {
   "name": "SEC EDGAR",
   "ok": true,
-  "note": "10348 companies"
+  "note": "10344 companies"
+ },
+ {
+  "name": "Treasury yields",
+  "ok": true,
+  "note": "curve of 2026-12-16"
  },
  {
   "name": "ForexFactory",
@@ -43,8 +43,8 @@
  {
   "name": "Nasdaq earnings",
   "ok": true,
-  "note": "501 reports in 56 days",
-  "n": 501
+  "note": "495 reports in 56 days",
+  "n": 495
  },
  {
   "name": "Nasdaq analysts",
@@ -73,19 +73,19 @@
  {
   "name": "FXStreet actuals",
   "ok": true,
-  "note": "50 released numbers filled in (463 events checked)",
+  "note": "50 released numbers filled in (461 events checked)",
   "n": 50
  },
  {
   "name": "Fed statements & speeches",
   "ok": true,
-  "note": "3 write-ups for 83 recent events",
+  "note": "3 write-ups for 84 recent events",
   "n": 3
  },
  {
   "name": "Earnings write-ups",
   "ok": true,
-  "note": "10 reported companies summarised",
-  "n": 10
+  "note": "2 reported companies summarised",
+  "n": 2
  }
 ]
