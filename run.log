@@ -1,25 +1,25 @@
    3s ForexFactory nextweek HTTP 404
-  24s   fallback probe: COIN nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"COIN Earnings Date","announcement":"Earnings announcement* for COIN: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
-  24s   fallback probe: NVDA nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"NVDA Earnings Date","announcement":"Earnings announcement* for NVDA: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
-  24s   fallback probe: QQQ nasdaq: {"data":null,"message":null,"status":{"rCode":400,"bCodeMessage":[{"code":1001,"errorMessage":"Symbol not exists."}],"developerMessage":null}}
-  24s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  24s   fallback probe: SPY finviz: 
-  24s   fallback probe: COIN finviz: >Earnings Oct 29 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
-  24s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  24s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  24s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
-  24s   fallback probe: ROKU fromFinviz error: HTTP 404
-  24s   fallback probe: BRKB fromFinviz error: HTTP 429
-  24s   fallback probe: BRK fromFinviz error: HTTP 429
-  24s earnings-date fallback: 5/68 tracked stocks found
-  24s details: 566 companies, refreshing 110
-  28s   detail fail LEN.B finviz HTTP 404
-  34s   detail fail BAC finviz HTTP 429
-  38s   detail fail MA finviz HTTP 429
-  44s   detail fail USB finviz HTTP 429
-  48s   detail fail UBER finviz HTTP 429
-  64s details written 110, empty 0
-  65s news.json: 674 events, 527 company files
+  18s   fallback probe: NVDA nasdaq: {"data":{"reportText":"Our vendor, Zacks Investment Research, hasn't provided us with the upcoming earnings report date.","heading":"NVDA Earnings Date","announcement":"Earnings announcement* for NVDA: ","eQRResposeModel":{"text":null,"boldText":null,"dataLinkUrl":null}},"message":null,"status":{"rC
+  18s   fallback probe: SPY nasdaq: {"data":null,"message":null,"status":{"rCode":400,"bCodeMessage":[{"code":1001,"errorMessage":"Symbol not exists."}],"developerMessage":null}}
+  18s   fallback probe: DIA nasdaq: {"data":null,"message":null,"status":{"rCode":400,"bCodeMessage":[{"code":1001,"errorMessage":"Symbol not exists."}],"developerMessage":null}}
+  18s   fallback probe: NVDA finviz: >Earnings Nov 17 AMC <td class="snapshot-td2 cursor-pointer max-xl:w-[4%] xl:w-px" align="left" data-boxover-html="Last 
+  18s   fallback probe: DIA finviz: 
+  18s   fallback probe: SPY finviz: 
+  18s   fallback probe: DIA stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  18s   fallback probe: SPY stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  18s   fallback probe: QQQ stockanalysis: Earnings Calendar Earnings Calls New By Industry Stock Lists Top Stocks Corporat
+  18s   fallback probe: ROKU fromFinviz error: HTTP 404
+  18s   fallback probe: BRK fromFinviz error: HTTP 429
+  18s   fallback probe: BRKB fromFinviz error: HTTP 429
+  18s earnings-date fallback: 7/65 tracked stocks found
+  18s details: 612 companies, refreshing 110
+  22s   detail fail AAPL finviz HTTP 429
+  32s   detail fail INTC finviz HTTP 429
+  37s   detail fail DIS finviz HTTP 429
+  39s   detail fail SBUX finviz HTTP 429
+  44s   detail fail SOFI finviz HTTP 429
+  55s details written 110, empty 0
+  56s news.json: 725 events, 526 company files
 [
  {
   "name": "Fed calendar",
@@ -30,12 +30,12 @@
  {
   "name": "Treasury yields",
   "ok": true,
-  "note": "curve of 2026-12-17"
+  "note": "curve of 2026-12-18"
  },
  {
   "name": "SEC EDGAR",
   "ok": true,
-  "note": "10344 companies"
+  "note": "10331 companies"
  },
  {
   "name": "ForexFactory",
@@ -46,8 +46,8 @@
  {
   "name": "Nasdaq earnings",
   "ok": true,
-  "note": "536 reports in 57 days",
-  "n": 536
+  "note": "588 reports in 57 days",
+  "n": 588
  },
  {
   "name": "Nasdaq analysts",
@@ -76,19 +76,19 @@
  {
   "name": "FXStreet actuals",
   "ok": true,
-  "note": "60 released numbers filled in (506 events checked)",
-  "n": 60
+  "note": "63 released numbers filled in (499 events checked)",
+  "n": 63
  },
  {
   "name": "Fed statements & speeches",
   "ok": true,
-  "note": "5 write-ups for 110 recent events",
+  "note": "5 write-ups for 123 recent events",
   "n": 5
  },
  {
   "name": "Earnings write-ups",
   "ok": true,
-  "note": "9 reported companies summarised",
-  "n": 9
+  "note": "13 reported companies summarised",
+  "n": 13
  }
 ]
